@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: arav
+      POSTGRES_PASSWORD: arav_password
+      POSTGRES_DB: arav
+    ports:
+      - "5432:5432"
+    volumes:
+      - arav_pgdata:/var/lib/postgresql/data
+      - ./infrastructure/database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arav -d arav"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: arav_minio
+      MINIO_ROOT_PASSWORD: arav_minio_password
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - arav_minio:/data
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    environment:
+      ARAV_ENV: production
+      ARAV_DATABASE_URL: postgresql+psycopg://arav:arav_password@postgres:5432/arav
+      ARAV_DATA_DIR: /app/data
+      ARAV_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      ARAV_MAX_UPLOAD_MB: 250
+    ports:
+      - "8000:8000"
+    volumes:
+      - arav_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.web
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  arav_pgdata:
+  arav_minio:
+  arav_data:

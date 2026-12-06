@@ -1,0 +1,9 @@
+[package]
+name = "arav_kernel"
+version = "0.1.0"
+edition = "2021"
+description = "ARAV Rust streaming kernel for dataset SHA-256 fingerprinting and Welford/Pebay online statistical moments."
+
+[profile.release]
+opt-level = 3
+lto = true

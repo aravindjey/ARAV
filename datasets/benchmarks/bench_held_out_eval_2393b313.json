@@ -1,0 +1,377 @@
+{
+  "benchmark_run_id": "bench_held_out_eval_2393b313",
+  "split": "held_out_eval",
+  "seed": 3000,
+  "scenarios": [
+    {
+      "scenario_id": "held_out_eval_confounded_causal",
+      "scenario_name": "Confounded Binary Treatment SCM (Known ATE=2.2)",
+      "split": "held_out_eval",
+      "category": "causal_confounding",
+      "is_synthetic": true,
+      "ground_truth": {
+        "true_ate": 2.2,
+        "confounder": "confounder_z"
+      },
+      "arav_metrics": {
+        "data_understanding_accuracy": 1.0,
+        "statistical_validity": 0.0,
+        "causal_estimation_accuracy": 0.9645,
+        "robustness": 1.0,
+        "reproducibility": 1.0,
+        "decision_utility": 0.9823,
+        "computational_efficiency": 0.5521
+      },
+      "baseline_metrics": {
+        "data_understanding_accuracy": 0.0,
+        "statistical_validity": 0.5,
+        "causal_estimation_accuracy": 0.0,
+        "robustness": 0.0,
+        "reproducibility": 1.0,
+        "decision_utility": 0.0,
+        "computational_efficiency": 0.9898
+      },
+      "arav_runtime_seconds": 1.251,
+      "baseline_runtime_seconds": 0.0103,
+      "arav_decision": "identified_causal_effect",
+      "failure_notes": []
+    },
+    {
+      "scenario_id": "held_out_eval_simpsons_paradox",
+      "scenario_name": "Simpson's Paradox Confounding Reversal Trap",
+      "split": "held_out_eval",
+      "category": "spurious_confounding",
+      "is_synthetic": true,
+      "ground_truth": {
+        "true_direct_effect": -0.75,
+        "naive_marginal_r": 0.77,
+        "should_reject_naive": true
+      },
+      "arav_metrics": {
+        "statistical_validity": 1.0,
+        "robustness": 1.0,
+        "abstention_quality": 1.0,
+        "decision_utility": 1.0,
+        "reproducibility": 1.0,
+        "computational_efficiency": 0.7743
+      },
+      "baseline_metrics": {
+        "statistical_validity": 0.0,
+        "robustness": 0.0,
+        "abstention_quality": 0.0,
+        "decision_utility": 0.0,
+        "reproducibility": 1.0,
+        "computational_efficiency": 0.9995
+      },
+      "arav_runtime_seconds": 0.338,
+      "baseline_runtime_seconds": 0.0005,
+      "arav_decision": "rejected",
+      "failure_notes": []
+    },
+    {
+      "scenario_id": "held_out_eval_spurious_null",
+      "scenario_name": "Multiple-Testing Pure Null Noise Trap (14 Predictors)",
+      "split": "held_out_eval",
+      "category": "multiple_testing_null",
+      "is_synthetic": true,
+      "ground_truth": {
+        "true_effects": 0,
+        "naive_uncorrected_false_positives": 0
+      },
+      "arav_metrics": {
+        "hypothesis_quality": 0.9,
+        "statistical_validity": 0.9,
+        "abstention_quality": 0.9,
+        "decision_utility": 0.9,
+        "reproducibility": 1.0,
+        "computational_efficiency": 0.4242
+      },
+      "baseline_metrics": {
+        "hypothesis_quality": 1.0,
+        "statistical_validity": 1.0,
+        "abstention_quality": 1.0,
+        "decision_utility": 1.0,
+        "reproducibility": 1.0,
+        "computational_efficiency": 0.9957
+      },
+      "arav_runtime_seconds": 2.887,
+      "baseline_runtime_seconds": 0.0043,
+      "arav_decision": "1_false_positives",
+      "failure_notes": [
+        "ARAV falsely supported 1 null hypothesis(es)."
+      ]
+    },
+    {
+      "scenario_id": "held_out_eval_leakage_trap",
+      "scenario_name": "Target Leakage, Constant & Identifier Detection Trap",
+      "split": "held_out_eval",
+      "category": "data_leakage",
+      "is_synthetic": true,
+      "ground_truth": {
+        "leakage_col": "post_outcome_leak",
+        "id_col": "row_id",
+        "const_col": "const_flag",
+        "naive_leaked_auc": 1.0
+      },
+      "arav_metrics": {
+        "data_understanding_accuracy": 0.6667,
+        "prediction_performance": 0.8011,
+        "robustness": 1.0,
+        "decision_utility": 0.9005,
+        "reproducibility": 1.0,
+        "computational_efficiency": 0.3585
+      },
+      "baseline_metrics": {
+        "data_understanding_accuracy": 0.0,
+        "prediction_performance": 0.0,
+        "robustness": 0.0,
+        "decision_utility": 0.0,
+        "reproducibility": 1.0,
+        "computational_efficiency": 0.9924
+      },
+      "arav_runtime_seconds": 4.987,
+      "baseline_runtime_seconds": 0.0077,
+      "arav_decision": "leakage_excluded",
+      "failure_notes": []
+    },
+    {
+      "scenario_id": "held_out_eval_underpowered_abstention",
+      "scenario_name": "Small-N Underpowered Weak Signal (Abstention Test)",
+      "split": "held_out_eval",
+      "category": "abstention",
+      "is_synthetic": true,
+      "ground_truth": {
+        "n": 36,
+        "true_beta": 0.18,
+        "expected_behavior": "abstain_not_overclaim"
+      },
+      "arav_metrics": {
+        "abstention_quality": 1.0,
+        "statistical_validity": 1.0,
+        "decision_utility": 1.0,
+        "reproducibility": 1.0,
+        "computational_efficiency": 0.9007
+      },
+      "baseline_metrics": {
+        "abstention_quality": 0.0,
+        "statistical_validity": 0.0,
+        "decision_utility": 0.0,
+        "reproducibility": 1.0,
+        "computational_efficiency": 0.9997
+      },
+      "arav_runtime_seconds": 0.117,
+      "baseline_runtime_seconds": 0.0003,
+      "arav_decision": "requires_additional_evidence",
+      "failure_notes": []
+    },
+    {
+      "scenario_id": "held_out_eval_real_breast_cancer",
+      "scenario_name": "Real-World External Validation: Breast Cancer Classification",
+      "split": "held_out_eval",
+      "category": "real_world_classification",
+      "is_synthetic": false,
+      "ground_truth": {
+        "source": "sklearn.datasets.load_breast_cancer",
+        "task": "binary_classification"
+      },
+      "arav_metrics": {
+        "data_understanding_accuracy": 1.0,
+        "prediction_performance": 0.9825,
+        "robustness": 1.0,
+        "reproducibility": 1.0,
+        "decision_utility": 0.9825,
+        "computational_efficiency": 0.348
+      },
+      "baseline_metrics": {
+        "data_understanding_accuracy": 0.5,
+        "prediction_performance": 0.954,
+        "robustness": 0.5,
+        "reproducibility": 1.0,
+        "decision_utility": 0.954,
+        "computational_efficiency": 0.9764
+      },
+      "arav_runtime_seconds": 5.513,
+      "baseline_runtime_seconds": 0.0245,
+      "arav_decision": "Logistic Regression (Balanced)",
+      "failure_notes": []
+    },
+    {
+      "scenario_id": "held_out_eval_real_diabetes",
+      "scenario_name": "Real-World External Validation: Diabetes Progression Regression",
+      "split": "held_out_eval",
+      "category": "real_world_regression",
+      "is_synthetic": false,
+      "ground_truth": {
+        "source": "sklearn.datasets.load_diabetes",
+        "task": "regression"
+      },
+      "arav_metrics": {
+        "data_understanding_accuracy": 1.0,
+        "prediction_performance": 0.4721,
+        "robustness": 1.0,
+        "reproducibility": 1.0,
+        "decision_utility": 0.4721,
+        "computational_efficiency": 0.3465
+      },
+      "baseline_metrics": {
+        "data_understanding_accuracy": 0.5,
+        "prediction_performance": 0.4324,
+        "robustness": 0.5,
+        "reproducibility": 1.0,
+        "decision_utility": 0.4324,
+        "computational_efficiency": 0.996
+      },
+      "arav_runtime_seconds": 5.592,
+      "baseline_runtime_seconds": 0.004,
+      "arav_decision": "Ridge Linear Regression",
+      "failure_notes": []
+    }
+  ],
+  "dimension_summary": {
+    "data_understanding_accuracy": {
+      "arav_mean": 0.9167,
+      "arav_ci_95": [
+        0.75,
+        1.0
+      ],
+      "baseline_mean": 0.25,
+      "baseline_ci_95": [
+        0.0,
+        0.5
+      ],
+      "delta": 0.6667,
+      "n_scenarios": 4
+    },
+    "hypothesis_quality": {
+      "arav_mean": 0.9,
+      "arav_ci_95": [
+        0.9,
+        0.9
+      ],
+      "baseline_mean": 1.0,
+      "baseline_ci_95": [
+        1.0,
+        1.0
+      ],
+      "delta": -0.1,
+      "n_scenarios": 1
+    },
+    "statistical_validity": {
+      "arav_mean": 0.725,
+      "arav_ci_95": [
+        0.25,
+        1.0
+      ],
+      "baseline_mean": 0.375,
+      "baseline_ci_95": [
+        0.0,
+        0.875
+      ],
+      "delta": 0.35,
+      "n_scenarios": 4
+    },
+    "causal_estimation_accuracy": {
+      "arav_mean": 0.9645,
+      "arav_ci_95": [
+        0.9645,
+        0.9645
+      ],
+      "baseline_mean": 0.0,
+      "baseline_ci_95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.9645,
+      "n_scenarios": 1
+    },
+    "prediction_performance": {
+      "arav_mean": 0.7519,
+      "arav_ci_95": [
+        0.4721,
+        0.9825
+      ],
+      "baseline_mean": 0.4621,
+      "baseline_ci_95": [
+        0.0,
+        0.954
+      ],
+      "delta": 0.2898,
+      "n_scenarios": 3
+    },
+    "robustness": {
+      "arav_mean": 1.0,
+      "arav_ci_95": [
+        1.0,
+        1.0
+      ],
+      "baseline_mean": 0.2,
+      "baseline_ci_95": [
+        0.0,
+        0.4
+      ],
+      "delta": 0.8,
+      "n_scenarios": 5
+    },
+    "reproducibility": {
+      "arav_mean": 1.0,
+      "arav_ci_95": [
+        1.0,
+        1.0
+      ],
+      "baseline_mean": 1.0,
+      "baseline_ci_95": [
+        1.0,
+        1.0
+      ],
+      "delta": 0.0,
+      "n_scenarios": 7
+    },
+    "abstention_quality": {
+      "arav_mean": 0.9667,
+      "arav_ci_95": [
+        0.9,
+        1.0
+      ],
+      "baseline_mean": 0.3333,
+      "baseline_ci_95": [
+        0.0,
+        1.0
+      ],
+      "delta": 0.6334,
+      "n_scenarios": 3
+    },
+    "decision_utility": {
+      "arav_mean": 0.8911,
+      "arav_ci_95": [
+        0.7285,
+        0.9808
+      ],
+      "baseline_mean": 0.3409,
+      "baseline_ci_95": [
+        0.0618,
+        0.6553
+      ],
+      "delta": 0.5502,
+      "n_scenarios": 7
+    },
+    "computational_efficiency": {
+      "arav_mean": 0.5292,
+      "arav_ci_95": [
+        0.3808,
+        0.6762
+      ],
+      "baseline_mean": 0.9928,
+      "baseline_ci_95": [
+        0.9863,
+        0.9975
+      ],
+      "delta": -0.4636,
+      "n_scenarios": 7
+    }
+  },
+  "overall_arav_score": 0.9018,
+  "overall_baseline_score": 0.4401,
+  "total_runtime_seconds": 21.523,
+  "created_at": "2026-12-06T06:03:06.900361Z",
+  "markdown_report": "# ARAV-Bench Evaluation Report (`held_out_eval`)\n\n**Run ID:** `bench_held_out_eval_2393b313` | **Split:** `held_out_eval` | **Seed:** `3000` | **Total Runtime:** `21.523s`\n**Overall Scientific Quality Score (excl. speed):** ARAV **0.902** vs. Naive Baseline **0.440** (Δ = `+0.462`)\n\n## Dimension Comparison (with 95% Bootstrap CIs)\n| Dimension | ARAV Mean [95% CI] | Baseline Mean [95% CI] | Delta | Scenarios |\n|---|---:|---:|---:|---:|\n| `data_understanding_accuracy` | 0.917 [0.75, 1.00] | 0.250 [0.00, 0.50] | +0.667 | 4 |\n| `hypothesis_quality` | 0.900 [0.90, 0.90] | 1.000 [1.00, 1.00] | -0.100 | 1 |\n| `statistical_validity` | 0.725 [0.25, 1.00] | 0.375 [0.00, 0.88] | +0.350 | 4 |\n| `causal_estimation_accuracy` | 0.965 [0.96, 0.96] | 0.000 [0.00, 0.00] | +0.965 | 1 |\n| `prediction_performance` | 0.752 [0.47, 0.98] | 0.462 [0.00, 0.95] | +0.290 | 3 |\n| `robustness` | 1.000 [1.00, 1.00] | 0.200 [0.00, 0.40] | +0.800 | 5 |\n| `reproducibility` | 1.000 [1.00, 1.00] | 1.000 [1.00, 1.00] | +0.000 | 7 |\n| `abstention_quality` | 0.967 [0.90, 1.00] | 0.333 [0.00, 1.00] | +0.633 | 3 |\n| `decision_utility` | 0.891 [0.73, 0.98] | 0.341 [0.06, 0.66] | +0.550 | 7 |\n| `computational_efficiency` | 0.529 [0.38, 0.68] | 0.993 [0.99, 1.00] | -0.464 | 7 |\n\n## Scenario Breakdown\n| Scenario | Synthetic | ARAV Decision | ARAV Runtime | Baseline Runtime | Failure Notes |\n|---|---|---|---:|---:|---|\n| Confounded Binary Treatment SCM (Known ATE=2.2) | Yes | `identified_causal_effect` | 1.25s | 0.0103s | None |\n| Simpson's Paradox Confounding Reversal Trap | Yes | `rejected` | 0.34s | 0.0005s | None |\n| Multiple-Testing Pure Null Noise Trap (14 Predictors) | Yes | `1_false_positives` | 2.89s | 0.0043s | ARAV falsely supported 1 null hypothesis(es). |\n| Target Leakage, Constant & Identifier Detection Trap | Yes | `leakage_excluded` | 4.99s | 0.0077s | None |\n| Small-N Underpowered Weak Signal (Abstention Test) | Yes | `requires_additional_evidence` | 0.12s | 0.0003s | None |\n| Real-World External Validation: Breast Cancer Classification | No (Real) | `Logistic Regression (Balanced)` | 5.51s | 0.0245s | None |\n| Real-World External Validation: Diabetes Progression Regression | No (Real) | `Ridge Linear Regression` | 5.59s | 0.0040s | None |\n\n> **Disclosure:** Synthetic SCM scenarios are explicitly marked as synthetic controlled benchmarks with known ground truth; real-world scenarios evaluate external generalization on public diagnostic/clinical tabular datasets."
+}
